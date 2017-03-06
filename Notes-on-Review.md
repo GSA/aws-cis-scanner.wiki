@@ -6,7 +6,7 @@ Commented very well.
 
 - Tests. There are no tests. The original author admits to [this](https://github.com/GSA/aws-cis-scanner/issues/3) but hasn't gotten around to it.
 
-- In that same issue, there's mention of no **error checking**. That's true. When there is an error present, the program just panics which can be a very unpleasant experience. Instead, it should return the error back up.
+- In that same issue, there's mention of no **error checking**. That's true. When there is an error present, the program just panics which can be a very unpleasant experience. Instead, it should return the error back up. Also, this panicking makes testing really hard. There will be a significant amount of effort to change function signatures and add error handling.
 
 ## Nice to haves:
 When things are not in compliance, currently does not have the ability to return some information detailing which instance / account is out of compliance. For example, when there is an account that has not rotated credentials within 90 days, it just returns a fail. [Source](https://github.com/GSA/aws-cis-scanner/blob/master/benchmark/iamchecks.go#L398)
